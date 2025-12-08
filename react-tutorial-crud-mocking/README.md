@@ -17,19 +17,11 @@ A React application demonstrating **Beeceptor's CRUD Mocking** feature. It provi
     npm install
     ```
 
-2.  **Configure Proxy**:
-    *   Open `vite.config.js`.
-    *   Update the proxy `target` to your Beeceptor endpoint:
+2.  **Configure Endpoint**:
+    *   Open `src/App.jsx`.
+    *   Update the `BEECEPTOR_ENDPOINT` constant with your Beeceptor URL:
         ```javascript
-        server: {
-          proxy: {
-            '/api': {
-              target: 'https://YOUR-ENDPOINT.proxy.beeceptor.com',
-              changeOrigin: true,
-              secure: true,
-            }
-          }
-        }
+        const BEECEPTOR_ENDPOINT = 'https://YOUR-ENDPOINT.proxy.beeceptor.com';
         ```
 
 3.  **Run Application**:
@@ -43,6 +35,7 @@ A React application demonstrating **Beeceptor's CRUD Mocking** feature. It provi
 *   **Read**: List all tasks (GET).
 *   **Update**: Toggle completion status (PUT).
 *   **Delete**: Remove tasks (DELETE).
+*   **Clear All**: Remove all tasks at once (Multiple DELETEs).
 *   **Optimistic UI**: Immediate interface updates with rollback on error.
-*   **Vite Proxy**: Configured to avoid CORS preflight issues with PUT/DELETE requests.
+*   **No Proxy Required**: Direct communication with Beeceptor using CORS.
 
